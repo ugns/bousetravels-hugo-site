@@ -26,6 +26,12 @@ def lambda_handler(event, context):
         last_deploy_time = None
         if jobs.get('jobSummaries'):
             last_job = jobs['jobSummaries'][0]
+            if last_job.get('status') in {'CREATED', 'PENDING', 'PROVISIONING', 'RUNNING', 'CANCELLING'}:
+                logger.info("Amplify job is active. Skipping redeploy.")
+                return {
+                    "statusCode": 200,
+                    "body": json.dumps({"message": "Amplify job is active. Skipping redeploy."})
+                }
             if last_job.get('status') == 'SUCCEED' and last_job.get('endTime'):
                 last_deploy_time = last_job['endTime']
                 if isinstance(last_deploy_time, str):
@@ -55,7 +61,4 @@ def lambda_handler(event, context):
         }
     except Exception as e:
         logger.error(f"Error triggering Amplify redeploy: {e}", exc_info=True)
-        return {
-            "statusCode": 500,
-            "body": json.dumps({"error": str(e)})
-        }
+        raise
