@@ -1,8 +1,3 @@
-variable "gh_action_role" {
-  description = "AWS IAM ARN for Terraform GitHub Actions"
-  type        = string
-}
-
 variable "repository" {
   description = "Source respository"
   type        = string
