@@ -45,19 +45,19 @@ resource "aws_iam_role_policy" "lambda_amplify" {
   })
 }
 
-resource "archive_file" "amplify_redeploy_lambda" {
+data "archive_file" "amplify_redeploy_lambda" {
   type        = "zip"
   source_file = "${path.module}/amplify_redeploy_lambda.py"
   output_path = "${path.module}/amplify_redeploy_lambda.zip"
 }
 
 resource "aws_lambda_function" "amplify_redeploy" {
-  filename         = archive_file.amplify_redeploy_lambda.output_path
+  filename         = data.archive_file.amplify_redeploy_lambda.output_path
   function_name    = "amplify-redeploy-${aws_amplify_app.website.id}"
   handler          = "amplify_redeploy_lambda.lambda_handler"
   runtime          = "python3.14"
   role             = aws_iam_role.lambda_exec.arn
-  source_code_hash = archive_file.amplify_redeploy_lambda.output_base64sha256
+  source_code_hash = data.archive_file.amplify_redeploy_lambda.output_base64sha256
   timeout          = 150 # 2 minutes 30 seconds
   description      = "Scheduled redeployment of the Amplify app ${aws_amplify_app.website.name}:${aws_amplify_branch.main.branch_name}"
   environment {
@@ -85,4 +85,12 @@ resource "aws_lambda_permission" "allow_eventbridge" {
   function_name = aws_lambda_function.amplify_redeploy.function_name
   principal     = "events.amazonaws.com"
   source_arn    = aws_cloudwatch_event_rule.amplify_redeploy_schedule.arn
+}
+
+removed {
+  from = archive_file.amplify_redeploy_lambda
+
+  lifecycle {
+    destroy = false
+  }
 }
