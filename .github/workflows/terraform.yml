@@ -46,9 +46,9 @@ jobs:
       - name: Configure AWS profiles
         uses: ugns/actions-configure-terraform-aws@5ea37f05a83d433157e2f5c883edaba337cc4ba1
         with:
-          broker-role: arn:aws:iam::343598423625:role/ugns-github-actions-plan
-          state-role: arn:aws:iam::465691465286:role/ugns-terraform-state-plan
-          workload-role: arn:aws:iam::072105303426:role/ugns-terraform-workload-plan
+          broker-role: ${{ vars.AWS_TERRAFORM_BROKER_PLAN_ROLE_ARN }}
+          state-role: ${{ vars.AWS_TERRAFORM_STATE_PLAN_ROLE_ARN }}
+          workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_PLAN_ROLE_ARN }}
           aws-region: us-east-1
       - run: terraform fmt -no-color -check
         continue-on-error: true
@@ -100,9 +100,9 @@ jobs:
       - name: Configure AWS profiles
         uses: ugns/actions-configure-terraform-aws@5ea37f05a83d433157e2f5c883edaba337cc4ba1
         with:
-          broker-role: arn:aws:iam::343598423625:role/ugns-github-actions-deploy
-          state-role: arn:aws:iam::465691465286:role/ugns-terraform-state-deploy
-          workload-role: arn:aws:iam::072105303426:role/ugns-terraform-workload-deploy
+          broker-role: ${{ vars.AWS_TERRAFORM_BROKER_DEPLOY_ROLE_ARN }}
+          state-role: ${{ vars.AWS_TERRAFORM_STATE_DEPLOY_ROLE_ARN }}
+          workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_DEPLOY_ROLE_ARN }}
           aws-region: us-east-1
       - uses: actions/download-artifact@v8
         with:
