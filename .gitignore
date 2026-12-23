@@ -18,3 +18,5 @@ build/
 dist/
 *.egg-info/
 .DS_Store
+terraform/amplify_redeploy_lambda.zip
+terraform/.planfile
