@@ -55,7 +55,7 @@ resource "aws_lambda_function" "amplify_redeploy" {
   filename         = archive_file.amplify_redeploy_lambda.output_path
   function_name    = "amplify-redeploy-${aws_amplify_app.website.id}"
   handler          = "amplify_redeploy_lambda.lambda_handler"
-  runtime          = "python3.12"
+  runtime          = "python3.14"
   role             = aws_iam_role.lambda_exec.arn
   source_code_hash = archive_file.amplify_redeploy_lambda.output_base64sha256
   timeout          = 150 # 2 minutes 30 seconds
