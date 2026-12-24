@@ -2,8 +2,11 @@ version: 1
 env:
   variables:
     # Application versions
+    # renovate: datasource=github-releases depName=sass/dart-sass
     DART_SASS_VERSION: 1.99.0
+    # renovate: datasource=golang-version depName=go
     GO_VERSION: 1.25.5
+    # renovate: datasource=github-releases depName=gohugoio/hugo
     HUGO_VERSION: 0.165.0
     # Time zone
     TZ: America/New_York
