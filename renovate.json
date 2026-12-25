@@ -24,5 +24,8 @@
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z_]+_VERSION:\\s*(?<currentValue>[^\\s]+)"
       ]
     }
+  ],
+  "addLabels": [
+    "renovate"
   ]
 }
