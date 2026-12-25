@@ -6,7 +6,7 @@ stage = "prod"
 
 name = "website"
 
-repository = "https://github.com/ugns/bousetravels-hugo-site"
+repository = "https://github.com/ugns/bousetravels.world"
 
 domain_name = "bousetravels.world"
 
