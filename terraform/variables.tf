@@ -24,3 +24,9 @@ variable "amplify_redeploy_schedule_expression" {
   type        = string
   default     = "cron(0 6 * * ? *)"
 }
+
+variable "aws_profile" {
+  description = "AWS workload profile"
+  type        = string
+  default     = "terraform-workload"
+}
