@@ -5,7 +5,6 @@ public/
 node_modules/
 resources/_gen/
 .terraform
-.terraform.lock.hcl
 __pycache__/
 *.py[cod]
 *.pyo
