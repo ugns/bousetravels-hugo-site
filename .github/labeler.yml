@@ -1,0 +1,23 @@
+python:
+  - changed-files:
+      - any-glob-to-any-file: '**/*.py'
+
+terraform:
+  - changed-files:
+      - any-glob-to-any-file: '**/*.tf'
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file: '.github/workflows/**'
+
+blog:
+  - changed-files:
+      - any-glob-to-any-file: 'content/blog/**'
+
+news:
+  - changed-files:
+      - any-glob-to-any-file: 'content/news/**'
+
+authors:
+  - changed-files:
+      - any-glob-to-any-file: 'content/authors/**'
