@@ -3,9 +3,9 @@ merge_queue:
 queue_rules:
   - name: default
     merge_method: squash
-    batch_size: 5
-    batch_max_wait_time: 5 minutes
+    batch_size: 1
     queue_conditions:
+      - -author=renovate[bot]
       - or:
           - "#approved-reviews-by>=1"
           - author=jbouse
@@ -16,63 +16,22 @@ queue_rules:
           - '-files~=^(terraform/|\.terraform-version$|\.github/workflows/terraform-(plan|apply)\.yml$)'
           - check-success=plan
       - check-success=AWS Amplify Console Web Preview
-pull_request_rules:
-  - name: add python label if a Python file is modified
-    conditions:
-      - files ~= \.py$
-    actions:
-      label:
-        add:
-          - python
-  - name: add terraform label if a Terraform file is modified
-    conditions:
-      - files ~= \.tf$
-    actions:
-      label:
-        add:
-          - terraform
-  - name: add github-actions label if a GitHub Actions file is modified
-    conditions:
-      - files ~= \.github/workflows/
-    actions:
-      label:
-        add:
-          - github-actions
-  - name: add blog label if a blog content is modified
-    conditions:
-      - files ~= ^content/blog/
-    actions:
-      label:
-        add:
-          - blog
-  - name: add news label if a news content is modified
-    conditions:
-      - files ~= ^content/news/
-    actions:
-      label:
-        add:
-          - news
-  - name: add authors label if an authors content is modified
-    conditions:
-      - files ~= ^content/authors/
-    actions:
-      label:
-        add:
-          - authors
-  - name: add renovate label if the author is Renovate Bot
-    conditions:
-      - author = renovate[bot]
-    actions:
-      label:
-        add:
-          - renovate
-  - name: add dependabot label if the author is Dependabot
-    conditions:
-      - author = dependabot[bot]
-    actions:
-      label:
-        add:
-          - dependabot
+  - name: renovate
+    merge_method: squash
+    batch_size: 5
+    batch_max_wait_time: 5 minutes
+    queue_conditions:
+      - author=renovate[bot]
+      - or:
+          - "#approved-reviews-by>=1"
+          - author=jbouse
+      - -draft
+      - "#review-threads-unresolved = 0"
+    merge_conditions:
+      - or:
+          - '-files~=^(terraform/|\.terraform-version$|\.github/workflows/terraform-(plan|apply)\.yml$)'
+          - check-success=plan
+      - check-success=AWS Amplify Console Web Preview
 merge_protections:
   - name: Enforce conventional commit
     description: Make sure that we follow https://www.conventionalcommits.org/en/v1.0.0/
