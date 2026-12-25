@@ -2,6 +2,7 @@ merge_queue:
   max_parallel_checks: 3
 queue_rules:
   - name: default
+    merge_method: squash
     batch_size: 5
     batch_max_wait_time: 5 minutes
     queue_conditions:
@@ -12,7 +13,7 @@ queue_rules:
       - "#review-threads-unresolved = 0"
     merge_conditions:
       - or:
-          - check-success=terraform
+          - '-files~=^(terraform/|\.terraform-version$|\.github/workflows/terraform-(plan|apply)\.yml$)'
           - check-success=plan
       - check-success=AWS Amplify Console Web Preview
 pull_request_rules:
